@@ -2,7 +2,7 @@
 /* Meteo: compară două perioade. Fără biblioteci externe; citește doar fișierele din data/. */
 
 const ZI = 864e5;
-const PRAG = { ploaie: 2, ninsoare: 0.5 };           // aceleași ca în scripts/normale.py
+const PRAG = { ploaie: 2, ninsoare: 0.1 };           // aceleași ca în scripts/normale.py
 const LUNI = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"];
 const LUNI3 = ["ian", "feb", "mar", "apr", "mai", "iun", "iul", "aug", "sep", "oct", "nov", "dec"];
 const ZILE = ["duminică", "luni", "marți", "miercuri", "joi", "vineri", "sâmbătă"];

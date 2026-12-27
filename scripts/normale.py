@@ -18,7 +18,8 @@ RAD = pathlib.Path(__file__).resolve().parent.parent
 MASURI = ("max", "min", "med", "ploaie", "ninsoare")
 # mm, cm: aceleași praguri ca în site/app.js. 2 mm, nu 1 mm, pentru că modelul împrăștie
 # ploaia pe o celulă de 25 km și dă prea multe zile cu ploaie foarte slabă.
-PRAG_PLOAIE, PRAG_NINSOARE = 2.0, 0.5
+# La ninsoare, 0,1 cm: contează orice zi în care a nins, chiar dacă zăpada se topește.
+PRAG_PLOAIE, PRAG_NINSOARE = 2.0, 0.1
 
 
 def main():
@@ -28,7 +29,8 @@ def main():
     d = sursa.zile("copernicus_era5", loc, prima, dt.date(ultim, 12, 31),
                    lambda i, n: print(f"{i}/{n} fișiere", flush=True))
     d["zile_ploaie"] = np.where(np.isnan(d["ploaie"]), np.nan, d["ploaie"] >= PRAG_PLOAIE)
-    d["zile_ninsoare"] = np.where(np.isnan(d["ninsoare"]), np.nan, d["ninsoare"] >= PRAG_NINSOARE)
+    d["zile_ninsoare"] = np.where(np.isnan(d["ninsoare"]), np.nan, 
+                                   np.round(d["ninsoare"], 1) >= PRAG_NINSOARE)   # rotunjit ca în zile-*.json
     if len(sys.argv) > 2:                # opțional: păstrează seria brută pentru verificări
         np.savez_compressed(sys.argv[2], **d)
 
