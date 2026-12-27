@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Meteo</title>
+<meta name="description" content="Compară vremea din două perioade, în 39 de orașe din România.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonturi/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="cap">
+  <h1>Meteo</h1>
+  <label class="oras">
+    <span class="ascuns">Oraș</span>
+    <select id="oras"></select>
+  </label>
+  <p id="stare" class="stare"></p>
+</header>
+
+<main>
+  <form id="comenzi" class="comenzi" aria-label="Alege perioadele">
+    <fieldset class="mod">
+      <legend class="ascuns">Ce compari</legend>
+      <label><input type="radio" name="mod" value="zi"><span>Zi</span></label>
+      <label><input type="radio" name="mod" value="saptamana"><span>Săptămână</span></label>
+      <label><input type="radio" name="mod" value="luna" checked><span>Lună</span></label>
+      <label><input type="radio" name="mod" value="interval"><span>Perioadă de zile</span></label>
+    </fieldset>
+
+    <div class="perioada a">
+      <h2><i class="cheie"></i>Prima perioadă</h2>
+      <div class="campuri" id="campuriA"></div>
+      <p class="citit" id="cititA"></p>
+    </div>
+
+    <div class="perioada b">
+      <h2><i class="cheie"></i>A doua perioadă</h2>
+      <div class="campuri" id="campuriB"></div>
+      <p class="citit" id="cititB"></p>
+    </div>
+
+    <div class="rapid">
+      <span id="rapidEt">A doua perioadă, față de prima</span>
+      <div class="butoane" role="group" aria-labelledby="rapidEt">
+        <button type="button" data-ani="1">cu 1 an înainte</button>
+        <button type="button" data-ani="2">cu 2 ani înainte</button>
+        <button type="button" data-ani="3">cu 3 ani înainte</button>
+      </div>
+      <label class="bifa" id="bifaZi"><input type="checkbox" id="aliniaza"> Aceeași zi a săptămânii</label>
+    </div>
+  </form>
+
+  <p id="eroare" class="eroare" role="alert" hidden></p>
+
+  <div id="rezultat" hidden>
+    <p id="concluzie" class="concluzie" aria-live="polite"></p>
+    <p id="nota" class="nota"></p>
+
+    <section aria-labelledby="tFasii" id="secFasii">
+      <h2 id="tFasii">Mai cald sau mai rece decât de obicei</h2>
+      <div id="fasii"></div>
+      <div class="scala" aria-hidden="true"><span>mai rece cu 10°</span><i></i><span>mai cald cu 10°</span></div>
+    </section>
+
+    <section aria-labelledby="tTabel">
+      <div class="cap-sectiune">
+        <h2 id="tTabel">Cifrele</h2>
+        <fieldset class="referinta">
+          <legend>Media multianuală</legend>
+          <label><input type="radio" name="ref" value="lung" checked><span id="refLung">din 1940</span></label>
+          <label><input type="radio" name="ref" value="norma"><span id="refNorma">1991–2020</span></label>
+        </fieldset>
+      </div>
+      <div class="derulare"><table id="tabel"></table></div>
+    </section>
+
+    <section aria-labelledby="tTemp" id="secTemp">
+      <div class="cap-sectiune">
+        <h2 id="tTemp">Temperatura, zi cu zi</h2>
+        <fieldset class="referinta">
+          <legend class="ascuns">Ce temperatură</legend>
+          <label><input type="radio" name="temp" value="max" checked><span>Maxima</span></label>
+          <label><input type="radio" name="temp" value="med"><span>Media</span></label>
+          <label><input type="radio" name="temp" value="min"><span>Minima</span></label>
+        </fieldset>
+      </div>
+      <div class="legenda" id="legTemp"></div>
+      <div class="grafic" id="gTemp"></div>
+    </section>
+
+    <section aria-labelledby="tPloaie" id="secPloaie">
+      <h2 id="tPloaie">Ploaia, zi cu zi</h2>
+      <div class="legenda" id="legPloaie"></div>
+      <div class="grafic" id="gPloaie"></div>
+    </section>
+
+    <section aria-labelledby="tZapada" id="secZapada">
+      <h2 id="tZapada">Ninsoarea, zi cu zi</h2>
+      <div class="legenda" id="legZapada"></div>
+      <div class="grafic" id="gZapada"></div>
+    </section>
+
+    <section aria-labelledby="tOrase">
+      <h2 id="tOrase">Aceeași comparație în toate orașele</h2>
+      <p class="explicatie" id="expOrase"></p>
+      <div class="derulare"><table id="orase"></table></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Date: <a href="https://open-meteo.com/">Open-Meteo</a> și ERA5, Copernicus Climate Change Service, licență <a href="https://creativecommons.org/licenses/by/4.0/deed.ro">CC BY 4.0</a>, prelucrate pentru acest site. Sunt estimări pe zone de circa 25 km, nu măsurători la adresa exactă. Orașele apropiate, precum București, Otopeni și Corbeanca, pot avea aceleași valori.</p>
+  <p>O zi cu ploaie are cel puțin 1 mm, o zi cu ninsoare cel puțin 0,5 cm de zăpadă nouă. Ziua este calculată la ora de iarnă a României.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

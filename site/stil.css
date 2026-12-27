@@ -1,0 +1,127 @@
+@font-face{font-family:Archivo;src:url(fonturi/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2212}
+@font-face{font-family:Archivo;src:url(fonturi/archivo-latin-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-024F}
+
+:root{
+  color-scheme:light;
+  --cer:#dfe9ee;        /* fundal */
+  --foaie:#ffffff;
+  --cerneala:#10303d;
+  --stins:#50676f;
+  --linie:#cddae0;
+  --a:#257de0;
+  --b:#f47230;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cer);color:var(--cerneala);font:400 1rem/1.5 Archivo,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,fieldset,legend{margin:0;padding:0;border:0}
+.ascuns{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--cerneala);outline-offset:2px}
+a{color:inherit}
+
+.cap,main,footer{max-width:1120px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.cap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:24px 20px}
+.cap h1{font-size:1.75rem;font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:1}
+.stare{margin-left:auto;color:var(--stins);font-size:.875rem}
+
+select,input[type=date]{font:inherit;color:inherit;background:var(--foaie);border:1px solid #8aa1ab;border-radius:6px;min-height:44px;padding:0 12px;max-width:100%}
+.oras select{font-size:1.125rem;font-weight:650;min-width:min(260px,70vw)}
+
+/* alegerea perioadelor */
+.comenzi{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;padding-bottom:32px}
+.mod{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid #b5c7cf}
+.mod label{cursor:pointer}
+.mod input,.referinta input{position:absolute;opacity:0;pointer-events:none}
+.mod span{display:block;padding:10px 0 9px;color:var(--stins);border-bottom:3px solid transparent;margin-bottom:-1px}
+.mod label:hover span{color:var(--cerneala)}
+.mod input:checked+span{color:var(--cerneala);font-weight:650;border-color:var(--cerneala)}
+.mod input:focus-visible+span,.referinta input:focus-visible+span{outline:3px solid var(--cerneala);outline-offset:2px}
+.perioada h2{font-size:1rem;font-weight:650;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cheie{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none}
+.a .cheie,.cheie.a{background:var(--a)}
+.b .cheie,.cheie.b{background:var(--b)}
+.cheie.m{width:18px;height:0;border-radius:0;border-top:2px dashed var(--stins)}
+.campuri{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.capat{display:flex;align-items:center;gap:8px}
+.citit{color:var(--stins);font-size:.9375rem;margin-top:6px;min-height:1.5em}
+.rapid{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:.9375rem}
+.butoane{display:flex;flex-wrap:wrap;gap:8px}
+.butoane button{font:inherit;color:inherit;background:none;border:1px solid #8aa1ab;border-radius:6px;min-height:40px;padding:0 12px;cursor:pointer}
+.butoane button:hover:not(:disabled){background:var(--foaie)}
+.butoane button[aria-pressed=true]{background:var(--cerneala);border-color:var(--cerneala);color:#fff}
+.butoane button:disabled{opacity:.45;cursor:not-allowed}
+.bifa{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.bifa input{width:18px;height:18px;accent-color:var(--cerneala)}
+.eroare{background:var(--foaie);border-left:4px solid #b3261e;padding:14px 18px;margin-bottom:32px}
+
+/* rezultatul */
+#rezultat{background:var(--foaie);margin-inline:calc(-1*clamp(0px,2vw,24px));padding:clamp(24px,4vw,48px) clamp(16px,4vw,48px);border-radius:4px}
+.concluzie{font-size:clamp(1.5rem,1.05rem + 2vw,2.5rem);line-height:1.18;font-weight:700;font-stretch:112%;letter-spacing:-.015em;max-width:26em;text-wrap:balance}
+.nota{color:var(--stins);margin-top:12px;max-width:70ch}
+.nota:empty{display:none}
+section{margin-top:clamp(36px,5vw,56px)}
+section h2{font-size:1.25rem;font-weight:700;line-height:1.3}
+.cap-sectiune{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+.explicatie{color:var(--stins);max-width:70ch}
+
+.referinta{display:flex;align-items:center;gap:4px;font-size:.9375rem;min-width:0}
+.referinta legend{float:left;color:var(--stins);margin-right:8px}
+.referinta span{display:block;padding:8px 12px;border-radius:6px;cursor:pointer}
+.referinta label:hover span{background:#eef4f7}
+.referinta input:checked+span{background:var(--cer);font-weight:650}
+
+.fasie{margin-top:14px}
+.fasie p{display:flex;align-items:center;gap:8px;font-size:.9375rem;margin-bottom:6px}
+.fasie svg{display:block;width:100%;height:56px}
+.scala{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.8125rem;color:var(--stins)}
+.scala i{width:140px;height:10px;background:linear-gradient(90deg,#1757ac,#84b9f3,#efefef,#f29a93,#b3261e)}
+
+.derulare{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:right;padding:11px 0 11px 20px;border-bottom:1px solid var(--linie);white-space:nowrap;vertical-align:baseline}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:.875rem;font-weight:600;color:var(--stins);vertical-align:bottom;white-space:normal;line-height:1.3}
+thead .cheie{width:11px;height:11px;margin-right:6px}
+thead .cheie.m{width:16px;height:0;vertical-align:middle}
+tbody th{font-weight:400;white-space:normal}
+#tabel td{font-size:1.125rem}
+#tabel td.dif{font-weight:750}
+#tabel td.medie{color:var(--stins)}
+#tabel small{display:block;font-size:.8125rem;color:var(--stins);font-weight:400}
+#orase thead button{font:inherit;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer;text-align:inherit}
+#orase thead button:hover{color:var(--cerneala);text-decoration:underline}
+#orase th[aria-sort] button{color:var(--cerneala);font-weight:750}
+#orase tbody button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+#orase tbody button:hover{text-decoration:underline}
+#orase tr.ales>*{background:#eef4f7}
+#orase tr.ales button{font-weight:750}
+
+.legenda{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px;font-size:.9375rem}
+.legenda span{display:flex;align-items:center;gap:8px}
+.grafic{position:relative;margin-top:10px}
+.grafic svg{display:block;width:100%;overflow:visible}
+.grafic text{font:400 12px Archivo,"Segoe UI",sans-serif;fill:var(--stins)}
+.indiciu{position:absolute;top:0;pointer-events:none;background:var(--cerneala);color:#fff;border-radius:6px;padding:8px 12px;font-size:.875rem;line-height:1.45;white-space:nowrap;z-index:2}
+.indiciu div{display:flex;gap:8px;align-items:center}
+.indiciu .cheie{width:10px;height:10px}
+.indiciu .cheie.m{width:12px;height:0;border-color:#fff}
+.indiciu b{margin-left:auto;padding-left:14px}
+
+footer{padding-block:28px 48px;color:var(--stins);font-size:.875rem}
+footer p{max-width:80ch}
+footer p+p{margin-top:8px}
+
+@media (max-width:680px){
+  .comenzi{grid-template-columns:1fr;gap:18px}
+  .mod{gap:4px 20px}
+  .stare{margin-left:0;width:100%}
+  .rapid .butoane{width:100%}
+  .capat>span{min-width:3.6em}
+  #tabel th,#tabel td{padding-left:9px}
+  #tabel th:first-child{padding-left:0}
+  #tabel thead th{font-size:.75rem}
+  #tabel tbody th{font-size:.875rem;line-height:1.3}
+  #tabel td{font-size:.875rem}
+  #tabel td small{font-size:.75rem;white-space:normal;line-height:1.3}
+  .fasie svg{height:44px}
+}

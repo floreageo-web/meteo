@@ -1,0 +1,197 @@
+[
+{
+"id": "bucuresti",
+"nume": "București",
+"judet": "București"
+},
+{
+"id": "corbeanca",
+"nume": "Corbeanca",
+"judet": "Ilfov"
+},
+{
+"id": "otopeni",
+"nume": "Otopeni",
+"judet": "Ilfov"
+},
+{
+"id": "voluntari",
+"nume": "Voluntari",
+"judet": "Ilfov"
+},
+{
+"id": "bragadiru",
+"nume": "Bragadiru",
+"judet": "Ilfov"
+},
+{
+"id": "brasov",
+"nume": "Brașov",
+"judet": "Brașov"
+},
+{
+"id": "timisoara",
+"nume": "Timișoara",
+"judet": "Timiș"
+},
+{
+"id": "oradea",
+"nume": "Oradea",
+"judet": "Bihor"
+},
+{
+"id": "cluj-napoca",
+"nume": "Cluj-Napoca",
+"judet": "Cluj"
+},
+{
+"id": "galati",
+"nume": "Galați",
+"judet": "Galați"
+},
+{
+"id": "iasi",
+"nume": "Iași",
+"judet": "Iași"
+},
+{
+"id": "bacau",
+"nume": "Bacău",
+"judet": "Bacău"
+},
+{
+"id": "arad",
+"nume": "Arad",
+"judet": "Arad"
+},
+{
+"id": "constanta",
+"nume": "Constanța",
+"judet": "Constanța"
+},
+{
+"id": "ploiesti",
+"nume": "Ploiești",
+"judet": "Prahova"
+},
+{
+"id": "pitesti",
+"nume": "Pitești",
+"judet": "Argeș"
+},
+{
+"id": "craiova",
+"nume": "Craiova",
+"judet": "Dolj"
+},
+{
+"id": "ramnicu-valcea",
+"nume": "Râmnicu Vâlcea",
+"judet": "Vâlcea"
+},
+{
+"id": "deva",
+"nume": "Deva",
+"judet": "Hunedoara"
+},
+{
+"id": "buzau",
+"nume": "Buzău",
+"judet": "Buzău"
+},
+{
+"id": "baia-mare",
+"nume": "Baia Mare",
+"judet": "Maramureș"
+},
+{
+"id": "targu-mures",
+"nume": "Târgu Mureș",
+"judet": "Mureș"
+},
+{
+"id": "suceava",
+"nume": "Suceava",
+"judet": "Suceava"
+},
+{
+"id": "sibiu",
+"nume": "Sibiu",
+"judet": "Sibiu"
+},
+{
+"id": "piatra-neamt",
+"nume": "Piatra Neamț",
+"judet": "Neamț"
+},
+{
+"id": "focsani",
+"nume": "Focșani",
+"judet": "Vrancea"
+},
+{
+"id": "braila",
+"nume": "Brăila",
+"judet": "Brăila"
+},
+{
+"id": "slatina",
+"nume": "Slatina",
+"judet": "Olt"
+},
+{
+"id": "alba-iulia",
+"nume": "Alba Iulia",
+"judet": "Alba"
+},
+{
+"id": "satu-mare",
+"nume": "Satu Mare",
+"judet": "Satu Mare"
+},
+{
+"id": "targoviste",
+"nume": "Târgoviște",
+"judet": "Dâmbovița"
+},
+{
+"id": "zalau",
+"nume": "Zalău",
+"judet": "Sălaj"
+},
+{
+"id": "targu-jiu",
+"nume": "Târgu Jiu",
+"judet": "Gorj"
+},
+{
+"id": "drobeta-turnu-severin",
+"nume": "Drobeta-Turnu Severin",
+"judet": "Mehedinți"
+},
+{
+"id": "botosani",
+"nume": "Botoșani",
+"judet": "Botoșani"
+},
+{
+"id": "giurgiu",
+"nume": "Giurgiu",
+"judet": "Giurgiu"
+},
+{
+"id": "hunedoara",
+"nume": "Hunedoara",
+"judet": "Hunedoara"
+},
+{
+"id": "medias",
+"nume": "Mediaș",
+"judet": "Sibiu"
+},
+{
+"id": "vaslui",
+"nume": "Vaslui",
+"judet": "Vaslui"
+}
+]
