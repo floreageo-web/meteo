@@ -60,9 +60,10 @@ Accesul doar pentru angajați se stabilește din serverul web sau din rețea. Si
 - **Sursa:** reanaliza ERA5 (Copernicus / ECMWF), citită din arhiva publică Open-Meteo de pe AWS Open Data.
 - **Licența:** CC BY 4.0. Permite și uzul comercial, cu condiția ca sursa să rămână menționată. **Nu șterge textul din subsolul site-ului.** Proiectul nu folosește API-ul Open-Meteo, care este gratuit doar pentru uz necomercial.
 - **Precizia:** sunt estimări pe celule de circa 25 km, corectate cu altitudinea orașului. Orașele din aceeași celulă au aceeași ploaie: București, Otopeni și Corbeanca.
+- **Verificarea cu stațiile meteo (2023–2024):** diferența de temperatură dintre ani are o eroare medie de circa 0,5 °C pe lună. Zilele cu ploaie și ninsoare sunt orientative: diferențele de una-două zile nu sunt concludente.
 - **Zilele provizorii:** ultimele circa 6 zile vin din modelul ECMWF IFS și sunt înlocuite automat cu datele finale.
 - **Ziua** începe la 00:00, ora României de iarnă (UTC+2), tot anul. Vara, asta înseamnă ora 01:00.
-- **Zi cu ploaie:** cel puțin 1 mm. **Zi cu ninsoare:** cel puțin 0,5 cm de zăpadă nouă.
+- **Zi cu ploaie:** cel puțin 2 mm. La un prag mai mic, modelul dă prea multe zile cu ploaie foarte slabă. **Zi cu ninsoare:** cel puțin 0,5 cm de zăpadă nouă.
 - **Istoric:** se pot compara anul curent și cei 3 ani dinainte. La 1 ianuarie, cel mai vechi an iese automat.
 
 ## Întreținere

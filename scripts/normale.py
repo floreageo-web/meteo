@@ -16,7 +16,9 @@ import sursa
 
 RAD = pathlib.Path(__file__).resolve().parent.parent
 MASURI = ("max", "min", "med", "ploaie", "ninsoare")
-PRAG_PLOAIE, PRAG_NINSOARE = 1.0, 0.5    # mm, cm: aceleași praguri ca în site/app.js
+# mm, cm: aceleași praguri ca în site/app.js. 2 mm, nu 1 mm, pentru că modelul împrăștie
+# ploaia pe o celulă de 25 km și dă prea multe zile cu ploaie foarte slabă.
+PRAG_PLOAIE, PRAG_NINSOARE = 2.0, 0.5
 
 
 def main():
