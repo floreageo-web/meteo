@@ -224,6 +224,16 @@ function nota() {
   return n.join(" ");
 }
 
+/* cât de mari trebuie să fie diferențele ca să conteze; cifrele vin din comparația cu stațiile meteo, 2023-2025 */
+function precizie() {
+  const n = Math.max(nrZile(S.A), nrZile(S.B));
+  const cat = S.mod === "saptamana" ? "o săptămână" : S.mod === "luna" ? "o lună" : cateZile(n);
+  if (n === 1) return "Cât de sigur e pentru o zi: la temperatură contează diferențele de la 2°. Ploaia și ninsoarea sunt orientative: când apar aici, stațiile meteo confirmă ploaia în circa 6 din 10 cazuri și ninsoarea în circa 7 din 10.";
+  if (n <= 10) return `Cât de sigur e pentru ${cat}: contează diferențele de la 1° la temperatură, de la 2 zile sau 10 mm la ploaie și de la 2 zile la ninsoare. Sub aceste valori, vremea a fost asemănătoare.`;
+  if (n <= 31) return `Cât de sigur e pentru ${cat}: contează diferențele de la 1° la temperatură și de la 4 zile la ploaie sau ninsoare. Sub aceste valori, vremea a fost asemănătoare.`;
+  return "La perioade mai lungi de o lună, temperaturile sunt potrivite pentru comparații. La ploaie și ninsoare, diferențele de câteva zile nu sunt concludente.";
+}
+
 /* ---------- tabelul principal ---------- */
 function tabel(a, b, ma, mb) {
   const la_fel = acelasiCalendar(), R = D.normale[S.ref], et = `${R.din}–${R.pana}`;
@@ -344,6 +354,7 @@ function actualizeaza() {
   $("#rezultat").hidden = false;
   $("#concluzie").textContent = concluzie(a, b);
   $("#nota").textContent = nota();
+  $("#precizie").textContent = precizie();
   tabel(a, b, rezumat(na, true), rezumat(nb, true));
 
   const serii = Math.max(sa.zile.length, sb.zile.length) > 1;
